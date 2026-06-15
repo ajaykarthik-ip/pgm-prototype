@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { store, Building, RoomType, ROOM_PHOTO } from "@/lib/store";
@@ -17,7 +17,7 @@ const AMENITY_OPTIONS = ["AC", "Non-AC", "Attached bath", "Common bath", "Balcon
 const F = "w-full px-4 py-2.5 rounded-xl bg-[var(--color-surface)] border border-[var(--color-line)] text-[14px] outline-none focus:border-[var(--color-ink-4)]";
 const L = "text-[11px] font-medium tracking-[0.06em] uppercase text-[var(--color-ink-4)] mb-1.5 block";
 
-export default function NewRoomPage() {
+function NewRoomForm() {
   const router = useRouter();
   const params = useSearchParams();
   const defaultBuildingId = params.get("buildingId") ?? "";
@@ -143,5 +143,13 @@ export default function NewRoomPage() {
         </button>
       </form>
     </div>
+  );
+}
+
+export default function NewRoomPage() {
+  return (
+    <Suspense>
+      <NewRoomForm />
+    </Suspense>
   );
 }
